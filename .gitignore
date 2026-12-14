@@ -1,0 +1,21 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+frontend/node_modules/
+frontend/dist/
+data/external/
+frontend/test-results/
+frontend/playwright-report/
+data/generated/*
+!data/generated/.gitkeep
+
+
+# Build/run logs and scratch output
+artifacts-*.log
+tmp/
+*.tmp
+~$*
+
+# Evidence in artifacts/ (screenshots, metric JSON) is versioned on purpose: the report cites it.

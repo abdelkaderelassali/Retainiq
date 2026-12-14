@@ -1,0 +1,269 @@
+{
+  "status": "ok",
+  "model_version": "521610d6ae384b33bf3cde3f28cd126f",
+  "sample_count": 3434,
+  "threshold": 0.2,
+  "maximum_psi": 0.011924191591699256,
+  "drift_detected": false,
+  "new_mature_labels": false,
+  "cooldown_elapsed": false,
+  "retrain_recommended": false,
+  "metrics": [
+    {
+      "feature": "tenure_months",
+      "psi": 0.008127192584344193,
+      "reference_count": 3600,
+      "current_count": 3434,
+      "reference_bins": [
+        293,
+        401,
+        347,
+        386,
+        359,
+        364,
+        337,
+        392,
+        320,
+        401
+      ],
+      "current_bins": [
+        282,
+        355,
+        374,
+        398,
+        376,
+        320,
+        317,
+        319,
+        281,
+        412
+      ]
+    },
+    {
+      "feature": "monthly_fee",
+      "psi": 0.006942170144063265,
+      "reference_count": 3600,
+      "current_count": 3434,
+      "reference_bins": [
+        360,
+        360,
+        360,
+        360,
+        360,
+        360,
+        360,
+        360,
+        360,
+        360
+      ],
+      "current_bins": [
+        346,
+        325,
+        424,
+        328,
+        338,
+        354,
+        309,
+        324,
+        344,
+        342
+      ]
+    },
+    {
+      "feature": "sessions_30d",
+      "psi": 0.011924191591699256,
+      "reference_count": 3600,
+      "current_count": 3434,
+      "reference_bins": [
+        359,
+        343,
+        369,
+        360,
+        338,
+        385,
+        350,
+        355,
+        356,
+        385
+      ],
+      "current_bins": [
+        327,
+        341,
+        398,
+        369,
+        307,
+        280,
+        365,
+        350,
+        363,
+        334
+      ]
+    },
+    {
+      "feature": "usage_change",
+      "psi": 0.0024443928663547584,
+      "reference_count": 3600,
+      "current_count": 3434,
+      "reference_bins": [
+        358,
+        362,
+        358,
+        360,
+        362,
+        360,
+        356,
+        364,
+        360,
+        360
+      ],
+      "current_bins": [
+        356,
+        342,
+        337,
+        335,
+        355,
+        314,
+        341,
+        384,
+        344,
+        326
+      ]
+    },
+    {
+      "feature": "support_tickets_30d",
+      "psi": 0.0034853788930631208,
+      "reference_count": 3600,
+      "current_count": 3434,
+      "reference_bins": [
+        0,
+        503,
+        507,
+        514,
+        489,
+        507,
+        0,
+        541,
+        539
+      ],
+      "current_bins": [
+        0,
+        481,
+        497,
+        472,
+        529,
+        478,
+        0,
+        483,
+        494
+      ]
+    },
+    {
+      "feature": "payment_failures_30d",
+      "psi": 0.00041626993075853956,
+      "reference_count": 3600,
+      "current_count": 3434,
+      "reference_bins": [
+        0,
+        2911,
+        689
+      ],
+      "current_bins": [
+        0,
+        2749,
+        685
+      ]
+    },
+    {
+      "feature": "days_since_login",
+      "psi": 0.003355237755061053,
+      "reference_count": 3600,
+      "current_count": 3434,
+      "reference_bins": [
+        313,
+        308,
+        397,
+        395,
+        380,
+        289,
+        430,
+        309,
+        381,
+        398
+      ],
+      "current_bins": [
+        313,
+        276,
+        416,
+        380,
+        381,
+        287,
+        379,
+        270,
+        361,
+        371
+      ]
+    },
+    {
+      "feature": "contract_months",
+      "psi": 0.00043095194393685907,
+      "reference_count": 3600,
+      "current_count": 3434,
+      "reference_bins": [
+        0,
+        1196,
+        1225,
+        1179
+      ],
+      "current_bins": [
+        0,
+        1155,
+        1135,
+        1144
+      ]
+    },
+    {
+      "feature": "auto_renew",
+      "psi": 0.000534824742187148,
+      "reference_count": 3600,
+      "current_count": 3434,
+      "reference_bins": [
+        0,
+        1828,
+        1772
+      ],
+      "current_bins": [
+        0,
+        1704,
+        1730
+      ]
+    },
+    {
+      "feature": "score",
+      "psi": 0.004311120374683362,
+      "reference_count": 3600,
+      "current_count": 3434,
+      "reference_bins": [
+        0,
+        984,
+        446,
+        329,
+        757,
+        33,
+        538,
+        513
+      ],
+      "current_bins": [
+        0,
+        925,
+        487,
+        287,
+        740,
+        32,
+        514,
+        449
+      ]
+    }
+  ],
+  "policy": "PSI >= threshold, at least 200 live observations, new mature labels and 6-hour cooldown",
+  "created_at": "2026-12-12T16:32:40.593008+00:00"
+}

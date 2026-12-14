@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "rows": 10000000,
+  "created_at": "2026-12-12T16:35:46.423930+00:00",
+  "model_version": "521610d6ae384b33bf3cde3f28cd126f",
+  "model": "logistic_regression",
+  "calibration": "isotonic",
+  "scope": "Spark-generated JSON Bronze -> production Silver/GX -> Gold cube/features -> fixed deployed MLlib inference; no CDC, SQL serving writes or model retraining",
+  "lake": "/lake/benchmarks/10000000-46ade74a",
+  "stages": {
+    "spark_startup": 6.306,
+    "bronze_generate_write": 53.314,
+    "silver_production_quality_gx": 394.262,
+    "gold_features_cube": 24.091,
+    "deployed_model_score_write": 20.066,
+    "verify_scored_count": 0.778
+  },
+  "spark_master": "local[2]",
+  "requested_driver_memory": "2g",
+  "process_rss_bytes": 3075940352,
+  "container_memory_bytes": 4636119040,
+  "spark_version": "3.5.3",
+  "java_max_heap_bytes": 2147483648,
+  "quality": {
+    "input_count": 10000000,
+    "valid_count": 10000000,
+    "rejected_count": 0
+  },
+  "scored_rows": 10000000,
+  "total_seconds": 499.928,
+  "stored_bytes": 1037228790,
+  "memory_measurement": "250ms sampling; RSS sums Python/JVM/worker processes; cgroup memory includes filesystem cache"
+}

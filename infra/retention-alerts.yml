@@ -1,0 +1,11 @@
+groups:
+  - name: retention-drift
+    rules:
+      - alert: RetentionDistributionDrift
+        expr: max(retention_drift_psi) >= scalar(retention_drift_threshold) and on() retention_drift_sample_count >= 200
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: Feature or score distribution drift detected
+          description: Review data quality and mature labels before model retraining.

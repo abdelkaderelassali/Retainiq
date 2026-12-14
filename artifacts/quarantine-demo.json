@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "source_path": "PostgreSQL \u2192 Debezium \u2192 Kafka \u2192 Delta Bronze \u2192 quarantine",
+  "rejected": {
+    "snapshot_id": "demo-invalid-negative-fee-v1",
+    "monthly_fee": -25.0,
+    "source": "postgres_cdc",
+    "rejection_reason": "monthly_fee outside [0, 100000] or missing"
+  },
+  "absent_from": [
+    "Silver",
+    "Gold features",
+    "Gold predictions",
+    "serving predictions"
+  ]
+}

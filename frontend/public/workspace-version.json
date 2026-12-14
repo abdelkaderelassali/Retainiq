@@ -1,0 +1,19 @@
+{
+  "version": 5,
+  "experience": "sidebar-workspace",
+  "home": "portfolio-dashboard",
+  "diagnostics": [
+    "calibration",
+    "top-k",
+    "shap",
+    "psi"
+  ],
+  "campaigns": "randomized-pilot",
+  "decision_center": [
+    "budget",
+    "next-best-action",
+    "synthetic-uplift",
+    "randomized-simulation",
+    "kafka-tasks"
+  ]
+}

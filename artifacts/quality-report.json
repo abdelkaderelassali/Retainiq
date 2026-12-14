@@ -1,0 +1,644 @@
+{
+  "great_expectations_version": "0.18.22",
+  "input_count": 12133,
+  "valid_count": 12133,
+  "rejected_count": 0,
+  "conflicting_snapshots": 0,
+  "validation": {
+    "success": true,
+    "results": [
+      {
+        "success": true,
+        "expectation_config": {
+          "expectation_type": "expect_column_values_to_not_be_null",
+          "kwargs": {
+            "column": "snapshot_id",
+            "result_format": "SUMMARY"
+          },
+          "meta": {}
+        },
+        "result": {
+          "element_count": 12133,
+          "unexpected_count": 0,
+          "unexpected_percent": 0.0,
+          "unexpected_percent_total": 0.0,
+          "partial_unexpected_list": [],
+          "partial_unexpected_index_list": null
+        },
+        "meta": {},
+        "exception_info": {
+          "raised_exception": false,
+          "exception_message": null,
+          "exception_traceback": null
+        }
+      },
+      {
+        "success": true,
+        "expectation_config": {
+          "expectation_type": "expect_column_values_to_be_unique",
+          "kwargs": {
+            "column": "snapshot_id",
+            "result_format": "SUMMARY"
+          },
+          "meta": {}
+        },
+        "result": {
+          "element_count": 12133,
+          "missing_count": 0,
+          "missing_percent": 0.0,
+          "unexpected_count": 0,
+          "unexpected_percent": 0.0,
+          "unexpected_percent_total": 0.0,
+          "unexpected_percent_nonmissing": 0.0,
+          "partial_unexpected_list": [],
+          "partial_unexpected_index_list": null,
+          "partial_unexpected_counts": []
+        },
+        "meta": {},
+        "exception_info": {
+          "raised_exception": false,
+          "exception_message": null,
+          "exception_traceback": null
+        }
+      },
+      {
+        "success": true,
+        "expectation_config": {
+          "expectation_type": "expect_column_values_to_not_be_null",
+          "kwargs": {
+            "column": "customer_id",
+            "result_format": "SUMMARY"
+          },
+          "meta": {}
+        },
+        "result": {
+          "element_count": 12133,
+          "unexpected_count": 0,
+          "unexpected_percent": 0.0,
+          "unexpected_percent_total": 0.0,
+          "partial_unexpected_list": [],
+          "partial_unexpected_index_list": null
+        },
+        "meta": {},
+        "exception_info": {
+          "raised_exception": false,
+          "exception_message": null,
+          "exception_traceback": null
+        }
+      },
+      {
+        "success": true,
+        "expectation_config": {
+          "expectation_type": "expect_column_values_to_not_be_null",
+          "kwargs": {
+            "column": "observation_date",
+            "result_format": "SUMMARY"
+          },
+          "meta": {}
+        },
+        "result": {
+          "element_count": 12133,
+          "unexpected_count": 0,
+          "unexpected_percent": 0.0,
+          "unexpected_percent_total": 0.0,
+          "partial_unexpected_list": [],
+          "partial_unexpected_index_list": null
+        },
+        "meta": {},
+        "exception_info": {
+          "raised_exception": false,
+          "exception_message": null,
+          "exception_traceback": null
+        }
+      },
+      {
+        "success": true,
+        "expectation_config": {
+          "expectation_type": "expect_column_values_to_not_be_null",
+          "kwargs": {
+            "column": "tenure_months",
+            "result_format": "SUMMARY"
+          },
+          "meta": {}
+        },
+        "result": {
+          "element_count": 12133,
+          "unexpected_count": 0,
+          "unexpected_percent": 0.0,
+          "unexpected_percent_total": 0.0,
+          "partial_unexpected_list": [],
+          "partial_unexpected_index_list": null
+        },
+        "meta": {},
+        "exception_info": {
+          "raised_exception": false,
+          "exception_message": null,
+          "exception_traceback": null
+        }
+      },
+      {
+        "success": true,
+        "expectation_config": {
+          "expectation_type": "expect_column_values_to_be_between",
+          "kwargs": {
+            "column": "tenure_months",
+            "min_value": 0,
+            "max_value": 1200,
+            "result_format": "SUMMARY"
+          },
+          "meta": {}
+        },
+        "result": {
+          "element_count": 12133,
+          "missing_count": 0,
+          "missing_percent": 0.0,
+          "unexpected_count": 0,
+          "unexpected_percent": 0.0,
+          "unexpected_percent_total": 0.0,
+          "unexpected_percent_nonmissing": 0.0,
+          "partial_unexpected_list": [],
+          "partial_unexpected_index_list": null,
+          "partial_unexpected_counts": []
+        },
+        "meta": {},
+        "exception_info": {
+          "raised_exception": false,
+          "exception_message": null,
+          "exception_traceback": null
+        }
+      },
+      {
+        "success": true,
+        "expectation_config": {
+          "expectation_type": "expect_column_values_to_not_be_null",
+          "kwargs": {
+            "column": "monthly_fee",
+            "result_format": "SUMMARY"
+          },
+          "meta": {}
+        },
+        "result": {
+          "element_count": 12133,
+          "unexpected_count": 0,
+          "unexpected_percent": 0.0,
+          "unexpected_percent_total": 0.0,
+          "partial_unexpected_list": [],
+          "partial_unexpected_index_list": null
+        },
+        "meta": {},
+        "exception_info": {
+          "raised_exception": false,
+          "exception_message": null,
+          "exception_traceback": null
+        }
+      },
+      {
+        "success": true,
+        "expectation_config": {
+          "expectation_type": "expect_column_values_to_be_between",
+          "kwargs": {
+            "column": "monthly_fee",
+            "min_value": 0,
+            "max_value": 100000,
+            "result_format": "SUMMARY"
+          },
+          "meta": {}
+        },
+        "result": {
+          "element_count": 12133,
+          "missing_count": 0,
+          "missing_percent": 0.0,
+          "unexpected_count": 0,
+          "unexpected_percent": 0.0,
+          "unexpected_percent_total": 0.0,
+          "unexpected_percent_nonmissing": 0.0,
+          "partial_unexpected_list": [],
+          "partial_unexpected_index_list": null,
+          "partial_unexpected_counts": []
+        },
+        "meta": {},
+        "exception_info": {
+          "raised_exception": false,
+          "exception_message": null,
+          "exception_traceback": null
+        }
+      },
+      {
+        "success": true,
+        "expectation_config": {
+          "expectation_type": "expect_column_values_to_not_be_null",
+          "kwargs": {
+            "column": "sessions_30d",
+            "result_format": "SUMMARY"
+          },
+          "meta": {}
+        },
+        "result": {
+          "element_count": 12133,
+          "unexpected_count": 0,
+          "unexpected_percent": 0.0,
+          "unexpected_percent_total": 0.0,
+          "partial_unexpected_list": [],
+          "partial_unexpected_index_list": null
+        },
+        "meta": {},
+        "exception_info": {
+          "raised_exception": false,
+          "exception_message": null,
+          "exception_traceback": null
+        }
+      },
+      {
+        "success": true,
+        "expectation_config": {
+          "expectation_type": "expect_column_values_to_be_between",
+          "kwargs": {
+            "column": "sessions_30d",
+            "min_value": 0,
+            "max_value": 100000,
+            "result_format": "SUMMARY"
+          },
+          "meta": {}
+        },
+        "result": {
+          "element_count": 12133,
+          "missing_count": 0,
+          "missing_percent": 0.0,
+          "unexpected_count": 0,
+          "unexpected_percent": 0.0,
+          "unexpected_percent_total": 0.0,
+          "unexpected_percent_nonmissing": 0.0,
+          "partial_unexpected_list": [],
+          "partial_unexpected_index_list": null,
+          "partial_unexpected_counts": []
+        },
+        "meta": {},
+        "exception_info": {
+          "raised_exception": false,
+          "exception_message": null,
+          "exception_traceback": null
+        }
+      },
+      {
+        "success": true,
+        "expectation_config": {
+          "expectation_type": "expect_column_values_to_not_be_null",
+          "kwargs": {
+            "column": "usage_change",
+            "result_format": "SUMMARY"
+          },
+          "meta": {}
+        },
+        "result": {
+          "element_count": 12133,
+          "unexpected_count": 0,
+          "unexpected_percent": 0.0,
+          "unexpected_percent_total": 0.0,
+          "partial_unexpected_list": [],
+          "partial_unexpected_index_list": null
+        },
+        "meta": {},
+        "exception_info": {
+          "raised_exception": false,
+          "exception_message": null,
+          "exception_traceback": null
+        }
+      },
+      {
+        "success": true,
+        "expectation_config": {
+          "expectation_type": "expect_column_values_to_be_between",
+          "kwargs": {
+            "column": "usage_change",
+            "min_value": -1,
+            "max_value": 10,
+            "result_format": "SUMMARY"
+          },
+          "meta": {}
+        },
+        "result": {
+          "element_count": 12133,
+          "missing_count": 0,
+          "missing_percent": 0.0,
+          "unexpected_count": 0,
+          "unexpected_percent": 0.0,
+          "unexpected_percent_total": 0.0,
+          "unexpected_percent_nonmissing": 0.0,
+          "partial_unexpected_list": [],
+          "partial_unexpected_index_list": null,
+          "partial_unexpected_counts": []
+        },
+        "meta": {},
+        "exception_info": {
+          "raised_exception": false,
+          "exception_message": null,
+          "exception_traceback": null
+        }
+      },
+      {
+        "success": true,
+        "expectation_config": {
+          "expectation_type": "expect_column_values_to_not_be_null",
+          "kwargs": {
+            "column": "support_tickets_30d",
+            "result_format": "SUMMARY"
+          },
+          "meta": {}
+        },
+        "result": {
+          "element_count": 12133,
+          "unexpected_count": 0,
+          "unexpected_percent": 0.0,
+          "unexpected_percent_total": 0.0,
+          "partial_unexpected_list": [],
+          "partial_unexpected_index_list": null
+        },
+        "meta": {},
+        "exception_info": {
+          "raised_exception": false,
+          "exception_message": null,
+          "exception_traceback": null
+        }
+      },
+      {
+        "success": true,
+        "expectation_config": {
+          "expectation_type": "expect_column_values_to_be_between",
+          "kwargs": {
+            "column": "support_tickets_30d",
+            "min_value": 0,
+            "max_value": 10000,
+            "result_format": "SUMMARY"
+          },
+          "meta": {}
+        },
+        "result": {
+          "element_count": 12133,
+          "missing_count": 0,
+          "missing_percent": 0.0,
+          "unexpected_count": 0,
+          "unexpected_percent": 0.0,
+          "unexpected_percent_total": 0.0,
+          "unexpected_percent_nonmissing": 0.0,
+          "partial_unexpected_list": [],
+          "partial_unexpected_index_list": null,
+          "partial_unexpected_counts": []
+        },
+        "meta": {},
+        "exception_info": {
+          "raised_exception": false,
+          "exception_message": null,
+          "exception_traceback": null
+        }
+      },
+      {
+        "success": true,
+        "expectation_config": {
+          "expectation_type": "expect_column_values_to_not_be_null",
+          "kwargs": {
+            "column": "payment_failures_30d",
+            "result_format": "SUMMARY"
+          },
+          "meta": {}
+        },
+        "result": {
+          "element_count": 12133,
+          "unexpected_count": 0,
+          "unexpected_percent": 0.0,
+          "unexpected_percent_total": 0.0,
+          "partial_unexpected_list": [],
+          "partial_unexpected_index_list": null
+        },
+        "meta": {},
+        "exception_info": {
+          "raised_exception": false,
+          "exception_message": null,
+          "exception_traceback": null
+        }
+      },
+      {
+        "success": true,
+        "expectation_config": {
+          "expectation_type": "expect_column_values_to_be_between",
+          "kwargs": {
+            "column": "payment_failures_30d",
+            "min_value": 0,
+            "max_value": 100,
+            "result_format": "SUMMARY"
+          },
+          "meta": {}
+        },
+        "result": {
+          "element_count": 12133,
+          "missing_count": 0,
+          "missing_percent": 0.0,
+          "unexpected_count": 0,
+          "unexpected_percent": 0.0,
+          "unexpected_percent_total": 0.0,
+          "unexpected_percent_nonmissing": 0.0,
+          "partial_unexpected_list": [],
+          "partial_unexpected_index_list": null,
+          "partial_unexpected_counts": []
+        },
+        "meta": {},
+        "exception_info": {
+          "raised_exception": false,
+          "exception_message": null,
+          "exception_traceback": null
+        }
+      },
+      {
+        "success": true,
+        "expectation_config": {
+          "expectation_type": "expect_column_values_to_not_be_null",
+          "kwargs": {
+            "column": "days_since_login",
+            "result_format": "SUMMARY"
+          },
+          "meta": {}
+        },
+        "result": {
+          "element_count": 12133,
+          "unexpected_count": 0,
+          "unexpected_percent": 0.0,
+          "unexpected_percent_total": 0.0,
+          "partial_unexpected_list": [],
+          "partial_unexpected_index_list": null
+        },
+        "meta": {},
+        "exception_info": {
+          "raised_exception": false,
+          "exception_message": null,
+          "exception_traceback": null
+        }
+      },
+      {
+        "success": true,
+        "expectation_config": {
+          "expectation_type": "expect_column_values_to_be_between",
+          "kwargs": {
+            "column": "days_since_login",
+            "min_value": 0,
+            "max_value": 10000,
+            "result_format": "SUMMARY"
+          },
+          "meta": {}
+        },
+        "result": {
+          "element_count": 12133,
+          "missing_count": 0,
+          "missing_percent": 0.0,
+          "unexpected_count": 0,
+          "unexpected_percent": 0.0,
+          "unexpected_percent_total": 0.0,
+          "unexpected_percent_nonmissing": 0.0,
+          "partial_unexpected_list": [],
+          "partial_unexpected_index_list": null,
+          "partial_unexpected_counts": []
+        },
+        "meta": {},
+        "exception_info": {
+          "raised_exception": false,
+          "exception_message": null,
+          "exception_traceback": null
+        }
+      },
+      {
+        "success": true,
+        "expectation_config": {
+          "expectation_type": "expect_column_values_to_not_be_null",
+          "kwargs": {
+            "column": "contract_months",
+            "result_format": "SUMMARY"
+          },
+          "meta": {}
+        },
+        "result": {
+          "element_count": 12133,
+          "unexpected_count": 0,
+          "unexpected_percent": 0.0,
+          "unexpected_percent_total": 0.0,
+          "partial_unexpected_list": [],
+          "partial_unexpected_index_list": null
+        },
+        "meta": {},
+        "exception_info": {
+          "raised_exception": false,
+          "exception_message": null,
+          "exception_traceback": null
+        }
+      },
+      {
+        "success": true,
+        "expectation_config": {
+          "expectation_type": "expect_column_values_to_be_between",
+          "kwargs": {
+            "column": "contract_months",
+            "min_value": 1,
+            "max_value": 120,
+            "result_format": "SUMMARY"
+          },
+          "meta": {}
+        },
+        "result": {
+          "element_count": 12133,
+          "missing_count": 0,
+          "missing_percent": 0.0,
+          "unexpected_count": 0,
+          "unexpected_percent": 0.0,
+          "unexpected_percent_total": 0.0,
+          "unexpected_percent_nonmissing": 0.0,
+          "partial_unexpected_list": [],
+          "partial_unexpected_index_list": null,
+          "partial_unexpected_counts": []
+        },
+        "meta": {},
+        "exception_info": {
+          "raised_exception": false,
+          "exception_message": null,
+          "exception_traceback": null
+        }
+      },
+      {
+        "success": true,
+        "expectation_config": {
+          "expectation_type": "expect_column_values_to_not_be_null",
+          "kwargs": {
+            "column": "auto_renew",
+            "result_format": "SUMMARY"
+          },
+          "meta": {}
+        },
+        "result": {
+          "element_count": 12133,
+          "unexpected_count": 0,
+          "unexpected_percent": 0.0,
+          "unexpected_percent_total": 0.0,
+          "partial_unexpected_list": [],
+          "partial_unexpected_index_list": null
+        },
+        "meta": {},
+        "exception_info": {
+          "raised_exception": false,
+          "exception_message": null,
+          "exception_traceback": null
+        }
+      },
+      {
+        "success": true,
+        "expectation_config": {
+          "expectation_type": "expect_column_values_to_be_between",
+          "kwargs": {
+            "column": "auto_renew",
+            "min_value": 0,
+            "max_value": 1,
+            "result_format": "SUMMARY"
+          },
+          "meta": {}
+        },
+        "result": {
+          "element_count": 12133,
+          "missing_count": 0,
+          "missing_percent": 0.0,
+          "unexpected_count": 0,
+          "unexpected_percent": 0.0,
+          "unexpected_percent_total": 0.0,
+          "unexpected_percent_nonmissing": 0.0,
+          "partial_unexpected_list": [],
+          "partial_unexpected_index_list": null,
+          "partial_unexpected_counts": []
+        },
+        "meta": {},
+        "exception_info": {
+          "raised_exception": false,
+          "exception_message": null,
+          "exception_traceback": null
+        }
+      }
+    ],
+    "evaluation_parameters": {},
+    "statistics": {
+      "evaluated_expectations": 22,
+      "successful_expectations": 22,
+      "unsuccessful_expectations": 0,
+      "success_percent": 100.0
+    },
+    "meta": {
+      "great_expectations_version": "0.18.22",
+      "expectation_suite_name": "default",
+      "run_id": {
+        "run_name": null,
+        "run_time": "2026-12-11T21:10:21.796189+00:00"
+      },
+      "batch_kwargs": {
+        "ge_batch_id": "3f559c48-f5a7-11f1-9d2f-7e5b220f2ef0"
+      },
+      "batch_markers": {},
+      "batch_parameters": {},
+      "validation_time": "20261211T211021.795888Z",
+      "expectation_suite_meta": {
+        "great_expectations_version": "0.18.22"
+      }
+    }
+  }
+}

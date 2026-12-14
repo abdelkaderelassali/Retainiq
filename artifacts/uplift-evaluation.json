@@ -1,0 +1,43 @@
+{
+  "version": "f34af59e73014b1a8f248cbc98040b39",
+  "synthetic": true,
+  "method": "multi-arm T-learner / histogram gradient boosting",
+  "created_at": "2026-12-12T20:04:20.618205+00:00",
+  "seed": 812,
+  "rows": 60000,
+  "train_count": 48000,
+  "test_count": 12000,
+  "randomization": "four equally randomized arms, propensity 0.25; one factual outcome per customer",
+  "outcome": "retained at simulated day 30",
+  "diagnostics": [
+    {
+      "action": "none",
+      "train_count": 11944,
+      "test_count": 2960,
+      "factual_test_brier": 0.08693492755833987
+    },
+    {
+      "action": "billing",
+      "train_count": 11901,
+      "test_count": 3019,
+      "factual_test_brier": 0.08075774956726078
+    },
+    {
+      "action": "support",
+      "train_count": 12051,
+      "test_count": 2957,
+      "factual_test_brier": 0.03249448792420208
+    },
+    {
+      "action": "discount",
+      "train_count": 12104,
+      "test_count": 3064,
+      "factual_test_brier": 0.08744763499483606
+    }
+  ],
+  "oracle_uplift_rmse": 0.07716896143015739,
+  "oracle_policy_net_per_client": 14.69678511386359,
+  "oracle_best_net_per_client": 15.820836723268492,
+  "note": "Effets appris sur une exp\u00e9rience enti\u00e8rement simul\u00e9e. Les contrefactuels connus servent uniquement \u00e0 \u00e9valuer le simulateur sur le test; aucun effet r\u00e9el n\u2019est \u00e9tabli.",
+  "mlflow_run_id": "5facbce235e04d868915df169a9833b4"
+}

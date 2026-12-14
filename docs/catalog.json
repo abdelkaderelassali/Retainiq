@@ -1,0 +1,323 @@
+[
+  {
+    "name": "customer_snapshots",
+    "layer": "source",
+    "owner": "ingestion team",
+    "location": "postgres.public.customer_snapshots",
+    "grain": "one immutable observation per customer and date",
+    "schema": {
+      "event_id": "bigint",
+      "snapshot_id": "text unique",
+      "payload": "jsonb",
+      "created_at": "timestamptz"
+    },
+    "classification": "synthetic identifiers only",
+    "retention_policy_days": 180,
+    "downstream": [
+      "bronze/cdc"
+    ]
+  },
+  {
+    "name": "history",
+    "layer": "Bronze",
+    "owner": "ingestion team",
+    "location": "/lake/bronze/history",
+    "schema": {
+      "payload": "raw JSON text",
+      "source": "text",
+      "ingested_at": "timestamp"
+    },
+    "description": "Historical raw JSON; insert-only Delta merge using a content hash",
+    "classification": "synthetic",
+    "retention_policy_days": 180,
+    "downstream": [
+      "silver/snapshots"
+    ]
+  },
+  {
+    "name": "cdc",
+    "layer": "Bronze",
+    "owner": "ingestion team",
+    "location": "/lake/bronze/cdc",
+    "schema": {
+      "payload": "Debezium envelope text",
+      "topic": "text",
+      "partition": "int",
+      "offset": "long",
+      "timestamp": "timestamp",
+      "source": "text",
+      "ingested_at": "timestamp"
+    },
+    "description": "Append-only CDC envelopes, Kafka offsets checkpointed",
+    "classification": "synthetic",
+    "retention_policy_days": 180,
+    "downstream": [
+      "silver/snapshots"
+    ]
+  },
+  {
+    "name": "snapshots",
+    "layer": "Silver",
+    "owner": "lakehouse and quality team",
+    "location": "/lake/silver/snapshots",
+    "grain": "unique snapshot_id",
+    "schema": {
+      "snapshot_id": "string",
+      "customer_id": "string",
+      "observation_date": "date",
+      "plan": "string",
+      "region": "string",
+      "tenure_months": "double",
+      "monthly_fee": "double",
+      "sessions_30d": "double",
+      "usage_change": "double",
+      "support_tickets_30d": "double",
+      "payment_failures_30d": "double",
+      "days_since_login": "double",
+      "contract_months": "double",
+      "auto_renew": "double",
+      "churn_30d": "nullable double",
+      "label_available_date": "nullable date",
+      "source": "string",
+      "ingested_at": "timestamp"
+    },
+    "quality": "Great Expectations completeness, uniqueness, ranges; invalid rows quarantined; conflicting immutable IDs fail the run",
+    "classification": "synthetic behavioral data",
+    "retention_policy_days": 180,
+    "downstream": [
+      "gold/features",
+      "gold/cube"
+    ]
+  },
+  {
+    "name": "features",
+    "layer": "Gold",
+    "owner": "analytics and ML team",
+    "location": "/lake/gold/features",
+    "description": "Silver schema plus label_mature boolean; label fields excluded from feature vector",
+    "upstream": [
+      "silver/snapshots"
+    ],
+    "retention_policy_days": 180,
+    "downstream": [
+      "model training",
+      "gold/predictions"
+    ]
+  },
+  {
+    "name": "cube",
+    "layer": "Gold",
+    "owner": "analytics and ML team",
+    "location": "/lake/gold/cube and postgres.churn_cube",
+    "grain": "observation_date × plan × region",
+    "schema": {
+      "customers": "long",
+      "average_fee": "double",
+      "observed_churn_rate": "nullable double"
+    },
+    "upstream": [
+      "silver/snapshots"
+    ],
+    "retention_policy_days": 365,
+    "downstream": [
+      "historical analytics dashboard"
+    ]
+  },
+  {
+    "name": "predictions",
+    "layer": "Gold",
+    "owner": "ML and visualization team",
+    "location": "/lake/gold/predictions and postgres.predictions",
+    "grain": "one score per unlabeled snapshot_id",
+    "schema": {
+      "snapshot_id": "string",
+      "customer_id": "string",
+      "observation_date": "date",
+      "plan": "string",
+      "region": "string",
+      "monthly_fee": "double",
+      "churn_probability": "double",
+      "risk_band": "string",
+      "retention_value": "double",
+      "signals": "string",
+      "model_version": "string",
+      "features": "observed numeric feature JSON (Delta string / PostgreSQL JSONB)"
+    },
+    "upstream": [
+      "gold/features",
+      "champion Spark PipelineModel"
+    ],
+    "description": "Calibrated probabilities, scenario values and model version; observed features support version-matched local SHAP",
+    "retention_policy_days": 90,
+    "downstream": [
+      "retention dashboard"
+    ]
+  },
+  {
+    "name": "drift_reports",
+    "layer": "Gold",
+    "owner": "MLOps team",
+    "location": "/lake/reports/drift.json and postgres.drift_reports",
+    "grain": "one report per publication",
+    "description": "Feature and deployed-score PSI against frozen training quantile bins; mature-label and cooldown guards govern retraining",
+    "retention_policy_days": 180,
+    "downstream": [
+      "Prometheus",
+      "Grafana",
+      "Airflow training gate"
+    ]
+  },
+  {
+    "name": "campaign_assignments",
+    "layer": "source",
+    "owner": "retention experiment team",
+    "location": "postgres.campaign_assignments",
+    "grain": "one immutable random arm per campaign/customer",
+    "description": "Pre-contact random assignment, baseline model/score/snapshot, contact timestamp and operator-recorded outcomes; independent of prediction replacement",
+    "classification": "synthetic customer IDs and manually entered follow-up",
+    "retention_policy_days": 180,
+    "downstream": [
+      "campaign follow-up dashboard"
+    ]
+  },
+  {
+    "name": "campaign_events",
+    "layer": "source",
+    "owner": "retention experiment team",
+    "location": "postgres.campaign_events",
+    "grain": "one event per idempotency key",
+    "description": "Append-only enrollment/contact/outcome events; no external communications are sent",
+    "retention_policy_days": 180
+  },
+  {
+    "name": "randomized_action_trial",
+    "layer": "source",
+    "owner": "ML simulation team",
+    "location": "/lake/models/uplift/<version>/randomized-trial.npz",
+    "grain": "one synthetic customer, one independently randomized action and one factual retention label",
+    "schema": {
+      "features": "nine pre-action numeric features",
+      "assigned_action": "0 none / 1 billing / 2 support / 3 discount; propensity 0.25",
+      "factual_retention": "binary outcome, simulated day 30",
+      "train_count": "boundary separating independent train/test observations"
+    },
+    "classification": "synthetic experiment; declared action-effect assumptions",
+    "retention_policy_days": 180,
+    "downstream": [
+      "uplift_model"
+    ]
+  },
+  {
+    "name": "uplift_model",
+    "layer": "Gold",
+    "owner": "ML team",
+    "location": "/lake/models/uplift/<version>",
+    "grain": "one versioned four-arm T-learner",
+    "schema": {
+      "model.joblib": "four fitted classifiers",
+      "evaluation.json": "factual held-out Brier, oracle test diagnostics, seed and MLflow reference"
+    },
+    "classification": "synthetic model only; no real causal claim",
+    "retention_policy_days": 180,
+    "upstream": [
+      "randomized_action_trial"
+    ],
+    "downstream": [
+      "decision_plans"
+    ]
+  },
+  {
+    "name": "decision_plans",
+    "layer": "Gold",
+    "owner": "retention team",
+    "location": "postgres.public.decision_plans",
+    "grain": "one immutable budget simulation",
+    "schema": {
+      "plan_id": "uuid",
+      "data": "jsonb: assumptions, selected actions, baselines, model version, solver result, portfolio hash",
+      "input_snapshot": "jsonb: frozen eligible portfolio and all four predicted probabilities"
+    },
+    "classification": "synthetic decision support; assumed economics",
+    "retention_policy_days": 180,
+    "upstream": [
+      "predictions",
+      "uplift_model"
+    ],
+    "downstream": [
+      "decision_runs"
+    ]
+  },
+  {
+    "name": "decision_runs",
+    "layer": "Gold",
+    "owner": "retention experimentation team",
+    "location": "postgres.public.decision_runs",
+    "grain": "one append-only simulated randomized execution per plan",
+    "schema": {
+      "run_id": "uuid",
+      "plan_id": "unique uuid",
+      "result": "jsonb: 80/20 assignments, synthetic day-30 outcomes, group rates and uncertainty"
+    },
+    "classification": "simulated outcomes, never training labels or real business evidence",
+    "retention_policy_days": 180,
+    "upstream": [
+      "decision_plans"
+    ],
+    "downstream": []
+  },
+  {
+    "name": "retention_tasks",
+    "layer": "Gold",
+    "owner": "billing operations team",
+    "location": "postgres.public.retention_tasks",
+    "grain": "one task per explicit payment-failure Kafka event",
+    "schema": {
+      "event_key": "unique topic:partition:offset",
+      "risk": "calibrated event score",
+      "model_version": "churn model version",
+      "source_at": "CDC source timestamp",
+      "created_at": "task creation timestamp",
+      "status": "open/done",
+      "simulated": "true for local demo"
+    },
+    "classification": "synthetic event scoring; human-reviewed task, no automatic customer action",
+    "retention_policy_days": 180,
+    "upstream": [
+      "customer_snapshots"
+    ],
+    "downstream": []
+  },
+  {
+    "name": "cube_olap",
+    "layer": "Gold",
+    "owner": "analytics and ML team",
+    "location": "/lake/gold/cube_olap",
+    "description": "Spark SQL GROUP BY CUBE(plan, region, lambda_path): every subtotal, 'ALL' marks an aggregated dimension, grouping_level = grouping_id()",
+    "upstream": [
+      "gold/features"
+    ],
+    "classification": "aggregated, no identifiers",
+    "retention_policy_days": 180,
+    "downstream": [
+      "analytics"
+    ]
+  },
+  {
+    "name": "lambda_reconciliation",
+    "layer": "Gold",
+    "owner": "lakehouse and quality team",
+    "location": "/lake/gold/lambda_reconciliation",
+    "description": "Per Lambda path (batch/speed): Bronze rows = quarantined + deduplicated + Gold rows; exported to Prometheus/Grafana",
+    "upstream": [
+      "bronze/history",
+      "bronze/cdc",
+      "quarantine/snapshots",
+      "gold/features"
+    ],
+    "classification": "aggregated, no identifiers",
+    "retention_policy_days": 180,
+    "downstream": [
+      "Grafana"
+    ]
+  }
+]

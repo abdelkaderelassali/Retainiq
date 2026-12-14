@@ -1,0 +1,8 @@
+apiVersion: 1
+providers:
+  - name: Retention
+    folder: Retention
+    type: file
+    options:
+      path: /var/lib/grafana/dashboards
+
